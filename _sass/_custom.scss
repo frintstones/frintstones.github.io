@@ -1,8 +1,7 @@
-/* ---- Global font: Cambria where installed (Windows, Mac with Office); otherwise Caladea, a free
-   metric-compatible substitute loaded in _includes/head.html. The theme (MDB) sets Roboto on body
-   and on some components, so they are listed here too. ---- */
+/* ---- Global font: Source Serif 4, a free web font loaded in _includes/head.html, so every device shows
+   the same face. The theme (MDB) sets Roboto on body and on some components, so they are listed here too. ---- */
 body, h1, h2, h3, h4, h5, h6, .navbar, .btn, .badge, abbr, button, input, select, textarea {
-  font-family: Cambria, Caladea, Georgia, serif;
+  font-family: "Source Serif 4", Georgia, serif;
 }
 /* ---- Global: darker text, larger base size (all rem sizes scale with it) ---- */
 html {
@@ -29,6 +28,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .navbar.navbar-light .navbar-nav .nav-item .nav-link {
   font-size: 1rem;
+  font-weight: 400;
 }
 /* ---- Hide the duplicate profile block ---- */
 .about .profile { display: none !important; }
@@ -150,7 +150,7 @@ body.sticky-bottom-footer > footer {
 .post-header .post-title {
   display: none !important;
 }
-/* ---- Research page: same size and weight as Home; titles bold, journals italic (from bib.html) ---- */
+/* ---- Research page: same size and weight as Home; titles semibold, journals italic (from bib.html) ---- */
 .publications {
   margin-top: 0;
 }
@@ -170,7 +170,7 @@ body.sticky-bottom-footer > footer {
   margin-top: 0.4rem;
 }
 .publications ol.bibliography li .title {
-  font-weight: 700;
+  font-weight: 600;
 }
 .publications ol.bibliography li .author,
 .publications ol.bibliography li .author strong,

@@ -27,6 +27,9 @@ h1, h2, h3, h4, h5, h6 {
 .navbar {
   opacity: 1;
 }
+.navbar.navbar-light .navbar-nav .nav-item .nav-link {
+  font-size: 1rem;
+}
 /* ---- Hide the duplicate profile block ---- */
 .about .profile { display: none !important; }
 
@@ -154,6 +157,8 @@ body.sticky-bottom-footer > footer {
 .publications h5 {
   font-weight: 400;
   margin: 2.5rem 0 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--global-divider-color);
 }
 .publications > h5:first-child {
   margin-top: 0;
@@ -171,6 +176,26 @@ body.sticky-bottom-footer > footer {
 .publications ol.bibliography li .author strong,
 .publications ol.bibliography li ul b {
   font-weight: 400;
+}
+/* Badge column just wide enough for the widest badge ("Under Review"); titles get the rest. */
+@media (min-width: 576px) {
+  .publications ol.bibliography .row > .abbr,
+  .publications ol.bibliography .row > .preview {
+    flex: 0 0 140px;
+    max-width: 140px;
+  }
+  .publications ol.bibliography .row > div[id] {
+    flex: 1 1 0;
+    max-width: none;
+    padding-right: 0;
+  }
+}
+.publications ol.bibliography li .abbr abbr {
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+.publications ol.bibliography li ul {
+  padding-left: 1.2rem;
 }
 /* ---- Research page buttons ---- */
 .publications .links .btn {

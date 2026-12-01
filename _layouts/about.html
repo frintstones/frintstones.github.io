@@ -3,44 +3,30 @@ layout: default
 ---
 
 <div class="post">
-  <div class="about-sidebar-layout">
-
-    <!-- Left Sidebar (About 페이지에서만) -->
-    <aside class="about-sidebar">
-      <a href="{{ '/' | relative_url }}">
-        <img class="sidebar-avatar" src="{{ '/assets/img/prof_pic.jpeg' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
-      </a>
-      <p class="sidebar-role"><em>Senior Research Fellow</em></p>
-      <p class="sidebar-affil">
-        Max Planck Institute for<br>Innovation and Competition
-      </p>
-      <p class="sidebar-role"><em>Adjunct Professor</em></p>
-      <p class="sidebar-affil">
-        School of Business<br>Administration, UNIST
-      </p>
-      <hr class="sidebar-divider">
-      <div class="sidebar-social">
-        {%- if site.email -%}
-        <a href="mailto:{{ site.email | encode_email }}" title="Email"><i class="fas fa-envelope"></i><span>Email</span></a>
-        {% endif %}
-        {%- if site.scholar_userid -%}
-        <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" title="Google Scholar"><i class="ai ai-google-scholar"></i><span>Google Scholar</span></a>
-        {% endif %}
-        {%- if site.linkedin_username -%}
-        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>
-        {% endif %}
-        {%- if site.ssrn_id -%}
-        <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id={{ site.ssrn_id }}" title="SSRN"><i class="ai ai-ssrn"></i><span>SSRN</span></a>
-        {% endif %}
-      </div>
-    </aside>
-
-    <!-- Right Content -->
-    <div class="about-main">
+  <div class="home-hero">
+    <a class="home-avatar-link" href="{{ '/' | relative_url }}">
+      <img class="home-avatar" src="{{ '/assets/img/prof_pic.jpeg' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
+    </a>
+    <div class="home-text">
       <div class="clearfix">
         {{ content }}
       </div>
+      <div class="home-links">
+        {%- if site.email -%}
+        <a href="mailto:{{ site.email | encode_email }}" title="Email"><i class="fas fa-envelope"></i><span>Email</span></a>
+        {%- endif -%}
+        {%- if site.scholar_userid -%}
+        <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" title="Google Scholar"><i class="ai ai-google-scholar"></i><span>Google Scholar</span></a>
+        {%- endif -%}
+        {%- if site.linkedin_username -%}
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>
+        {%- endif -%}
+        {%- if site.ssrn_id -%}
+        <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id={{ site.ssrn_id }}" title="SSRN"><i class="ai ai-ssrn"></i><span>SSRN</span></a>
+        {%- endif -%}
+      </div>
     </div>
-
   </div>
+
+  {% include home_selected.html %}
 </div>

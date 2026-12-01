@@ -135,7 +135,7 @@ body.sticky-bottom-footer > footer {
 .post-header .post-title {
   display: none !important;
 }
-/* ---- Research page: same size and weight as Home; only journal names (<b> in papers.bib) are bold ---- */
+/* ---- Research page: same size and weight as Home; titles medium weight, journals italic (from bib.html) ---- */
 .publications {
   margin-top: 0;
 }
@@ -152,7 +152,9 @@ body.sticky-bottom-footer > footer {
   color: #555;
   margin-top: 0.4rem;
 }
-.publications ol.bibliography li .title,
+.publications ol.bibliography li .title {
+  font-weight: 500;
+}
 .publications ol.bibliography li .author,
 .publications ol.bibliography li .author strong,
 .publications ol.bibliography li ul b {

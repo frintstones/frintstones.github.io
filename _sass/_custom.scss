@@ -4,6 +4,7 @@ html {
 }
 body {
   font-size: 1rem;
+  font-weight: 400;
   color: #000;
 }
 /* ---- Footer: one centered line ---- */
@@ -55,21 +56,26 @@ body.sticky-bottom-footer > footer {
   content: "";
   flex: 2;
 }
+/* The photo spans exactly the text block: its top meets the first line, its bottom meets the link underlines. */
 .home-hero {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 2.5rem;
   padding: 1rem 0;
 }
+.home-avatar-link {
+  display: block;
+  flex: 0 0 280px;
+  margin: 0.45rem 0 -0.42rem;
+}
 .home-avatar {
   display: block;
-  width: 240px;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
   border-radius: 6px;
   box-shadow: 0 2px 12px rgba(0,0,0,.12);
-}
-.home-avatar-link {
-  flex: 0 0 240px;
 }
 .home-text {
   flex: 1 1 0;
@@ -116,13 +122,19 @@ body.sticky-bottom-footer > footer {
   }
   .home-avatar-link {
     flex: 0 0 auto;
+    margin: 0;
   }
   .home-avatar {
     width: 180px;
+    height: auto;
   }
 }
 .post-header .post-title {
   display: none !important;
+}
+/* ---- Author line: co-authors in the same weight as body text ---- */
+.publications .author {
+  font-weight: 400;
 }
 /* ---- Research page buttons ---- */
 .publications .links .btn {

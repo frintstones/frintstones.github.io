@@ -1,7 +1,15 @@
-/* ---- Global: darker text, unified size ---- */
+/* ---- Global: darker text, larger base size (all rem sizes scale with it) ---- */
+html {
+  font-size: 118.75%;
+}
 body {
   font-size: 1rem;
+  font-weight: 400;
   color: #000;
+}
+/* ---- Footer: one centered line ---- */
+footer .container {
+  text-align: center;
 }
 p, li, span, div, td, th {
   color: #000;
@@ -13,21 +21,61 @@ h1, h2, h3, h4, h5, h6 {
 .about .profile { display: none !important; }
 
 /* ---- Home page (layout: about) ---- */
+/* Keep the footer at the bottom of the window on short pages. */
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body.sticky-bottom-footer > .container.mt-5 {
+  flex: 1 0 auto;
+  width: 100%;
+}
+body.sticky-bottom-footer > footer {
+  flex-shrink: 0;
+}
+/* Home: the intro sits one third of the way down the free space (above : below = 1 : 2). */
+.container:has(.home-stage),
+.container:has(.home-stage) > .post {
+  display: flex;
+  flex-direction: column;
+}
+.container:has(.home-stage) > .post,
+.home-stage {
+  flex: 1 0 auto;
+}
+.home-stage {
+  display: flex;
+  flex-direction: column;
+}
+.home-stage::before {
+  content: "";
+  flex: 1;
+}
+.home-stage::after {
+  content: "";
+  flex: 2;
+}
+/* The photo spans exactly the text block: its top meets the first line, its bottom meets the link underlines. */
 .home-hero {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 2.5rem;
-  padding: 1.5rem 0 2.5rem;
+  padding: 1rem 0;
+}
+.home-avatar-link {
+  display: block;
+  flex: 0 0 280px;
+  margin: 0.45rem 0 -0.42rem;
 }
 .home-avatar {
   display: block;
-  width: 240px;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
   border-radius: 6px;
   box-shadow: 0 2px 12px rgba(0,0,0,.12);
-}
-.home-avatar-link {
-  flex: 0 0 240px;
 }
 .home-text {
   flex: 1 1 0;
@@ -66,29 +114,6 @@ h1, h2, h3, h4, h5, h6 {
   width: 1.2em;
   text-align: center;
 }
-.home-selected {
-  border-top: 1px solid #e5e5e5;
-  padding-top: 2.2rem;
-  margin-bottom: 1.5rem;
-}
-.home-selected h2 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin: 0 0 1.4rem;
-}
-.home-selected-list {
-  min-width: 0;
-}
-/* Entries come from _layouts/bib.html (same as the Research page); drop its badge column so lines start at the text edge above. */
-.home-selected-list .row > .abbr,
-.home-selected-list .row > .preview {
-  display: none;
-}
-.home-selected-list .row > div[id] {
-  flex: 0 0 100%;
-  max-width: 100%;
-  margin-left: 0 !important;
-}
 @media (max-width: 768px) {
   .home-hero {
     flex-direction: column;
@@ -97,13 +122,19 @@ h1, h2, h3, h4, h5, h6 {
   }
   .home-avatar-link {
     flex: 0 0 auto;
+    margin: 0;
   }
   .home-avatar {
     width: 180px;
+    height: auto;
   }
 }
 .post-header .post-title {
   display: none !important;
+}
+/* ---- Author line: co-authors in the same weight as body text ---- */
+.publications .author {
+  font-weight: 400;
 }
 /* ---- Research page buttons ---- */
 .publications .links .btn {

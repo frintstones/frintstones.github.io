@@ -1,7 +1,14 @@
-/* ---- Global: darker text, unified size ---- */
+/* ---- Global: darker text, larger base size (all rem sizes scale with it) ---- */
+html {
+  font-size: 112.5%;
+}
 body {
   font-size: 1rem;
   color: #000;
+}
+/* ---- Footer: one centered line ---- */
+footer .container {
+  text-align: center;
 }
 p, li, span, div, td, th {
   color: #000;

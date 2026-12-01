@@ -34,7 +34,7 @@ body.sticky-bottom-footer > .container.mt-5 {
 body.sticky-bottom-footer > footer {
   flex-shrink: 0;
 }
-/* Home: the intro sits one third of the way down the free space (above : below = 1 : 2). */
+/* Home: the intro sits near the top of the free space (above : below = 1 : 5). */
 .container:has(.home-stage),
 .container:has(.home-stage) > .post {
   display: flex;
@@ -54,14 +54,13 @@ body.sticky-bottom-footer > footer {
 }
 .home-stage::after {
   content: "";
-  flex: 2;
+  flex: 5;
 }
 /* The photo spans exactly the text block: its top meets the first line, its bottom meets the link underlines. */
 .home-hero {
   display: flex;
   align-items: stretch;
   gap: 2.5rem;
-  padding: 1rem 0;
 }
 .home-avatar-link {
   display: block;
@@ -132,8 +131,27 @@ body.sticky-bottom-footer > footer {
 .post-header .post-title {
   display: none !important;
 }
-/* ---- Author line: co-authors in the same weight as body text ---- */
-.publications .author {
+/* ---- Research page: same size and weight as Home; only journal names (<b> in papers.bib) are bold ---- */
+.publications {
+  margin-top: 0;
+}
+.publications h5 {
+  font-weight: 400;
+  margin: 2.5rem 0 1.2rem;
+}
+.publications > h5:first-child {
+  margin-top: 0;
+}
+.publications h5 .pub-note {
+  display: block;
+  font-size: 0.85rem;
+  color: #555;
+  margin-top: 0.4rem;
+}
+.publications ol.bibliography li .title,
+.publications ol.bibliography li .author,
+.publications ol.bibliography li .author strong,
+.publications ol.bibliography li ul b {
   font-weight: 400;
 }
 /* ---- Research page buttons ---- */

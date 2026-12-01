@@ -1,3 +1,9 @@
+/* ---- Global font: Cambria where installed (Windows, Mac with Office); otherwise Caladea, a free
+   metric-compatible substitute loaded in _includes/head.html. The theme (MDB) sets Roboto on body
+   and on some components, so they are listed here too. ---- */
+body, h1, h2, h3, h4, h5, h6, .navbar, .btn, .badge, abbr, button, input, select, textarea {
+  font-family: Cambria, Caladea, Georgia, serif;
+}
 /* ---- Global: darker text, larger base size (all rem sizes scale with it) ---- */
 html {
   font-size: 118.75%;
@@ -60,7 +66,8 @@ body.sticky-bottom-footer > footer {
   content: "";
   flex: 5;
 }
-/* The photo spans exactly the text block: its top meets the first line, its bottom meets the link underlines. */
+/* The photo spans exactly the text block: its top meets the first line, its bottom meets the link underlines.
+   The image is absolutely positioned so only the text sets the height. */
 .home-hero {
   display: flex;
   align-items: stretch;
@@ -68,11 +75,15 @@ body.sticky-bottom-footer > footer {
 }
 .home-avatar-link {
   display: block;
+  position: relative;
   flex: 0 0 280px;
-  margin: 0.45rem 0 -0.42rem;
+  min-height: 0;
+  margin-top: 0.45rem;
 }
 .home-avatar {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -128,6 +139,7 @@ body.sticky-bottom-footer > footer {
     margin: 0;
   }
   .home-avatar {
+    position: static;
     width: 180px;
     height: auto;
   }
@@ -135,7 +147,7 @@ body.sticky-bottom-footer > footer {
 .post-header .post-title {
   display: none !important;
 }
-/* ---- Research page: same size and weight as Home; titles medium weight, journals italic (from bib.html) ---- */
+/* ---- Research page: same size and weight as Home; titles bold, journals italic (from bib.html) ---- */
 .publications {
   margin-top: 0;
 }
@@ -153,7 +165,7 @@ body.sticky-bottom-footer > footer {
   margin-top: 0.4rem;
 }
 .publications ol.bibliography li .title {
-  font-weight: 500;
+  font-weight: 700;
 }
 .publications ol.bibliography li .author,
 .publications ol.bibliography li .author strong,

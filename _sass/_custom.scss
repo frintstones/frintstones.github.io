@@ -13,11 +13,6 @@ h1, h2, h3, h4, h5, h6 {
 .about .profile { display: none !important; }
 
 /* ---- Home page (layout: about) ---- */
-body.page-home .navbar > .container,
-body.page-home .container.mt-5,
-body.page-home footer .container {
-  max-width: 780px;
-}
 .home-hero {
   display: flex;
   align-items: center;
@@ -72,34 +67,16 @@ body.page-home footer .container {
   text-align: center;
 }
 .home-selected {
-  display: flex;
-  gap: 2.5rem;
   border-top: 1px solid #e5e5e5;
   padding-top: 2.2rem;
   margin-bottom: 1.5rem;
 }
-.home-selected-label {
-  flex: 0 0 240px;
-}
-.home-selected-label h2 {
+.home-selected h2 {
   font-size: 1.1rem;
   font-weight: 700;
-  margin: 0 0 0.5rem;
-}
-.home-selected-label a {
-  display: inline-block;
-  font-size: 0.95rem;
-  color: #000;
-  text-decoration: none;
-  border-bottom: 1px solid #aaa;
-  padding-bottom: 1px;
-}
-.home-selected-label a:hover {
-  color: var(--global-theme-color);
-  border-bottom-color: var(--global-theme-color);
+  margin: 0 0 1.4rem;
 }
 .home-selected-list {
-  flex: 1 1 0;
   min-width: 0;
 }
 /* Entries come from _layouts/bib.html (same as the Research page); drop its badge column so lines start at the text edge above. */
@@ -123,13 +100,6 @@ body.page-home footer .container {
   }
   .home-avatar {
     width: 180px;
-  }
-  .home-selected {
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .home-selected-label {
-    flex: 0 0 auto;
   }
 }
 .post-header .post-title {

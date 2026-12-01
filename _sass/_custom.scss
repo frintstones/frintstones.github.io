@@ -26,6 +26,12 @@ h1, h2, h3, h4, h5, h6 {
   gap: 2.5rem;
   padding: 1.5rem 0 2.5rem;
 }
+/* On wide screens, centre the hero between the navbar and the footer. */
+@media (min-width: 769px) {
+  .home-hero {
+    min-height: calc(100vh - 19rem);
+  }
+}
 .home-avatar {
   display: block;
   width: 240px;
@@ -72,29 +78,6 @@ h1, h2, h3, h4, h5, h6 {
 .home-links a i {
   width: 1.2em;
   text-align: center;
-}
-.home-selected {
-  border-top: 1px solid #e5e5e5;
-  padding-top: 2.2rem;
-  margin-bottom: 1.5rem;
-}
-.home-selected h2 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin: 0 0 1.4rem;
-}
-.home-selected-list {
-  min-width: 0;
-}
-/* Entries come from _layouts/bib.html (same as the Research page); drop its badge column so lines start at the text edge above. */
-.home-selected-list .row > .abbr,
-.home-selected-list .row > .preview {
-  display: none;
-}
-.home-selected-list .row > div[id] {
-  flex: 0 0 100%;
-  max-width: 100%;
-  margin-left: 0 !important;
 }
 @media (max-width: 768px) {
   .home-hero {

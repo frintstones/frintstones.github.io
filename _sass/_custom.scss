@@ -13,11 +13,6 @@ h1, h2, h3, h4, h5, h6 {
 .about .profile { display: none !important; }
 
 /* ---- Home page (layout: about) ---- */
-body.page-home .navbar > .container,
-body.page-home .container.mt-5,
-body.page-home footer .container {
-  max-width: 780px;
-}
 .home-hero {
   display: flex;
   align-items: center;

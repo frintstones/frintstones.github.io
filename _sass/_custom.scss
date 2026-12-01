@@ -1,6 +1,6 @@
 /* ---- Global: darker text, larger base size (all rem sizes scale with it) ---- */
 html {
-  font-size: 112.5%;
+  font-size: 118.75%;
 }
 body {
   font-size: 1rem;
@@ -20,17 +20,46 @@ h1, h2, h3, h4, h5, h6 {
 .about .profile { display: none !important; }
 
 /* ---- Home page (layout: about) ---- */
+/* Keep the footer at the bottom of the window on short pages. */
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body.sticky-bottom-footer > .container.mt-5 {
+  flex: 1 0 auto;
+  width: 100%;
+}
+body.sticky-bottom-footer > footer {
+  flex-shrink: 0;
+}
+/* Home: the intro sits one third of the way down the free space (above : below = 1 : 2). */
+.container:has(.home-stage),
+.container:has(.home-stage) > .post {
+  display: flex;
+  flex-direction: column;
+}
+.container:has(.home-stage) > .post,
+.home-stage {
+  flex: 1 0 auto;
+}
+.home-stage {
+  display: flex;
+  flex-direction: column;
+}
+.home-stage::before {
+  content: "";
+  flex: 1;
+}
+.home-stage::after {
+  content: "";
+  flex: 2;
+}
 .home-hero {
   display: flex;
   align-items: center;
   gap: 2.5rem;
-  padding: 1.5rem 0 2.5rem;
-}
-/* On wide screens, centre the hero between the navbar and the footer. */
-@media (min-width: 769px) {
-  .home-hero {
-    min-height: calc(100vh - 19rem);
-  }
+  padding: 1rem 0;
 }
 .home-avatar {
   display: block;

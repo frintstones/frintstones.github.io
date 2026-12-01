@@ -15,7 +15,7 @@ nav_order: 1
 	{% assign ind = forloop.index %}
 	{%- capture cat -%}
  		{% if page.catprint[ind] == "Manuscripts Under Development" -%}
-			Manuscripts Under Development <h6 class="mb-n4 mt-3 pt-2 mp-5">Correct authoring will be determined later</h6>
+			Manuscripts Under Development <span class="pub-note">Correct authoring will be determined later</span>
 		{% elsif page.catprint[ind] == "Published Papers" -%}
 			 {{ page.catprint[ind] }}
 		{%- else %}
@@ -23,13 +23,12 @@ nav_order: 1
 		{% endif %}
 	{%- endcapture -%}
 	
-	<h5 class="font-weight-bolder mb-n4 mt-5 mp-5">{{cat}}</h5>
+	<h5>{{cat}}</h5>
 	{% for y in page.years  %}
 		{%- capture citecount -%}
 		{% bibliography_count -f papers -q @*[kind={{cat_}} && year={{y}}]* %}
 		{%- endcapture -%}
 		{% if citecount != "0"  %}
-			<h2 class="year">{{y}}</h2>
 			{% bibliography -f papers -q @*[kind={{cat_}} && year={{y}}]* %}
 		{% endif %}
 	{% endfor %}

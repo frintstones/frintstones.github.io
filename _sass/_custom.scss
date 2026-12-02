@@ -69,51 +69,35 @@ body.sticky-bottom-footer > footer {
   content: "";
   flex: 5;
 }
-/* Desktop: a two-column grid. The photo's right edge lines up with the end of the navbar name
-   "Daehyun (Dan) Kim" (8.92em at the navbar's 1.25rem = 11.15rem). Its top meets the first line of the intro
-   and its bottom meets the baseline of the intro's last line; the link row sits below, in the text column.
-   The image is absolutely positioned and cropped (object-fit), so only the text sets the height. */
+/* The photo keeps its natural shape; its top meets the first line of the intro, and its right edge lines up
+   with the end of the navbar name "Daehyun (Dan) Kim" (that name is 8.92em wide at the navbar's 1.25rem). */
 .home-hero {
-  display: grid;
-  grid-template-columns: 11.15rem 1fr;
-  column-gap: 2.5rem;
-  align-items: stretch;
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
 }
 .home-avatar-link {
-  grid-column: 1;
-  grid-row: 1;
-  position: relative;
   display: block;
-  min-height: 0;
-  margin: 0.45rem 0 0.54rem;
+  flex: 0 0 11.15rem; /* = 8.92em x 1.25rem, the width of the navbar name */
+  margin-top: 0.45rem;
 }
 .home-avatar {
-  position: absolute;
-  inset: 0;
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
   border-radius: 6px;
   box-shadow: 0 2px 12px rgba(0,0,0,.12);
 }
-.home-intro {
-  grid-column: 2;
-  grid-row: 1;
+.home-text {
+  flex: 1 1 0;
   min-width: 0;
 }
-.home-intro p {
+.home-text p {
   font-size: 1rem;
   line-height: 1.75;
   margin-bottom: 1rem;
 }
-.home-intro p:last-child {
-  margin-bottom: 0;
-}
 .home-links {
-  grid-column: 2;
-  grid-row: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 1.5rem;
@@ -143,21 +127,16 @@ body.sticky-bottom-footer > footer {
 }
 @media (max-width: 768px) {
   .home-hero {
-    display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 1.5rem;
   }
   .home-avatar-link {
+    flex: 0 0 auto;
     margin: 0;
   }
   .home-avatar {
-    position: static;
     width: min(70vw, 320px); /* scales with the phone's screen width */
-    height: auto;
-  }
-  .home-links {
-    margin-top: 0;
   }
 }
 .post-header .post-title {

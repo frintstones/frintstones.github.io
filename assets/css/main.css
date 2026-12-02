@@ -1045,6 +1045,11 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 400;
 }
 
+/* Name at the same size as the menu links, bold only. */
+.navbar.navbar-light .navbar-brand {
+  font-size: 1rem;
+}
+
 /* ---- Hide the duplicate profile block ---- */
 .about .profile {
   display: none !important;
@@ -1094,8 +1099,7 @@ body.sticky-bottom-footer > footer {
   flex: 5;
 }
 
-/* The photo keeps its natural shape; its top meets the first line of the intro, and its right edge lines up
-   with the end of the navbar name "Daehyun (Dan) Kim" (that name is 8.92em wide at the navbar's 1.25rem). */
+/* The photo keeps its natural shape at a fixed width; its top meets the first line of the intro. */
 .home-hero {
   display: flex;
   align-items: flex-start;
@@ -1104,7 +1108,7 @@ body.sticky-bottom-footer > footer {
 
 .home-avatar-link {
   display: block;
-  flex: 0 0 11.15rem; /* = 8.92em x 1.25rem, the width of the navbar name */
+  flex: 0 0 11.15rem; /* about 212px */
   margin-top: 0.45rem;
 }
 
@@ -1207,8 +1211,7 @@ body.sticky-bottom-footer > footer {
 }
 
 .publications ol.bibliography li .author,
-.publications ol.bibliography li .author strong,
-.publications ol.bibliography li ul b {
+.publications ol.bibliography li .author strong {
   font-weight: 400;
 }
 
@@ -1230,8 +1233,20 @@ body.sticky-bottom-footer > footer {
   padding-right: 0.6rem;
 }
 
+/* Award / Media Cover / Note lines: no bullets or indent, same size as the text above; only the label is italic. */
 .publications ol.bibliography li ul {
-  padding-left: 1.2rem;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.publications ol.bibliography li ul li {
+  margin-bottom: 0;
+}
+
+.publications ol.bibliography li ul .pub-label {
+  font-style: italic;
+  margin-right: 0.35rem;
 }
 
 /* ---- Research page buttons ---- */

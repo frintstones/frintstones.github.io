@@ -6,6 +6,9 @@ body, h1, h2, h3, h4, h5, h6, .navbar, .btn, .badge, abbr, button, input, select
 /* ---- Global: darker text, larger base size (all rem sizes scale with it) ---- */
 html {
   font-size: 118.75%;
+  /* Always reserve the scrollbar's width, so short pages (Home) and long pages (Research)
+     put the content in the same place and nothing shifts sideways when switching pages. */
+  scrollbar-gutter: stable;
 }
 body {
   font-size: 1rem;

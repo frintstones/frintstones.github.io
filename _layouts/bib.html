@@ -132,19 +132,19 @@
           </div>
           <ul>
             {%- if entry.award -%}
-            <li style="margin-bottom: 0px;"><b>Award:</b> {{entry.award}}</li>
+            <li><span class="pub-label">Award:</span> {{entry.award}}</li>
             {%- endif -%}
             {%- if entry.media -%}
-            <li style="margin-bottom: 0px;"><b>Media Cover:</b> {{entry.media}}</li>
+            <li><span class="pub-label">Media Cover:</span> {{entry.media}}</li>
             {%- endif -%}
             {%- if entry.presentation -%}
-            <li style="margin-bottom: 0px;"><b>Presented:</b> {{entry.presentation}}</li>
+            <li><span class="pub-label">Presented:</span> {{entry.presentation}}</li>
             {%- endif -%}
             {%- if entry.note -%}
-            <li style="margin-bottom: 0px;"><b>Note:</b> {{ entry.note }}</li>
-            {%- endif -%}  
+            <li><span class="pub-label">Note:</span> {{ entry.note }}</li>
+            {%- endif -%}
             {%- if entry.grant -%}
-            <li style="margin-bottom: 0px;"><b>Grant:</b> {{entry.grant}}</li>
+            <li><span class="pub-label">Grant:</span> {{entry.grant}}</li>
             {%- endif -%}
           </ul>
 

@@ -13,8 +13,14 @@ body {
 }
 
 body.fixed-top-nav {
-  // Add some padding for the nav-bar.
-  padding-top: 56px;
+  // Room for the fixed navbar. Must equal the navbar's height, because
+  // _includes/scripts/progressBar.html resets it to that height after the page
+  // loads; any difference makes the page jump down. Heights at the 19px base:
+  // 60.375px when the menu is collapsed (< 576px), 67.5px otherwise.
+  padding-top: 3.1777rem;
+  @media (min-width: 576px) {
+    padding-top: 3.5526rem;
+  }
 }
 
 body.sticky-bottom-footer {

@@ -69,7 +69,8 @@ body.sticky-bottom-footer > footer {
   content: "";
   flex: 5;
 }
-/* The photo keeps its natural shape at a fixed width; its top meets the first line of the intro. */
+/* The photo keeps its natural shape; its top meets the first line of the intro, and its right edge lines up
+   with the end of the navbar name "Daehyun (Dan) Kim" (that name is 8.92em wide at the navbar's 1.25rem). */
 .home-hero {
   display: flex;
   align-items: flex-start;
@@ -77,7 +78,7 @@ body.sticky-bottom-footer > footer {
 }
 .home-avatar-link {
   display: block;
-  flex: 0 0 260px;
+  flex: 0 0 11.15rem; /* = 8.92em x 1.25rem, the width of the navbar name */
   margin-top: 0.45rem;
 }
 .home-avatar {

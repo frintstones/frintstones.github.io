@@ -78,7 +78,12 @@ body h1, body h2, body h3, body h4, body h5, body h6 {
 }
 
 body.fixed-top-nav {
-  padding-top: 56px;
+  padding-top: 3.1777rem;
+}
+@media (min-width: 576px) {
+  body.fixed-top-nav {
+    padding-top: 3.5526rem;
+  }
 }
 
 body.sticky-bottom-footer {

@@ -1105,7 +1105,7 @@ body.sticky-bottom-footer > footer {
 .home-avatar-link {
   display: block;
   position: relative;
-  flex: 0 0 280px;
+  flex: 0 0 300px; /* at 950px this keeps the photo close to its natural 5:6 shape beside the intro text */
   min-height: 0;
   margin-top: 0.45rem;
 }

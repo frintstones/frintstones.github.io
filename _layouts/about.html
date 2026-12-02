@@ -8,11 +8,10 @@ layout: default
     <a class="home-avatar-link" href="{{ '/' | relative_url }}">
       <img class="home-avatar" src="{{ '/assets/img/prof_pic.jpeg' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
     </a>
-    <div class="home-text">
-      <div class="clearfix">
-        {{ content }}
-      </div>
-      <div class="home-links">
+    <div class="home-intro clearfix">
+      {{ content }}
+    </div>
+    <div class="home-links">
         {%- if site.email -%}
         <a href="mailto:{{ site.email | encode_email }}" title="Email"><i class="fas fa-envelope"></i><span>Email</span></a>
         {%- endif -%}
@@ -25,7 +24,6 @@ layout: default
         {%- if site.ssrn_id -%}
         <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id={{ site.ssrn_id }}" title="SSRN"><i class="ai ai-ssrn"></i><span>SSRN</span></a>
         {%- endif -%}
-      </div>
     </div>
   </div>
   </div>

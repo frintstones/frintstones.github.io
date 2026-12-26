@@ -15,11 +15,11 @@ body {
 body.fixed-top-nav {
   // Room for the fixed navbar. Must equal the navbar's height, because
   // _includes/scripts/progressBar.html resets it to that height after the page
-  // loads; any difference makes the page jump down. Heights at the 19px base:
-  // 60.375px when the menu is collapsed (< 576px), 67.5px otherwise.
-  padding-top: 3.1777rem;
+  // loads; any difference makes the page jump down. Heights at the 17px base:
+  // 54.125px when the menu is collapsed (< 576px), 60.5px otherwise.
+  padding-top: 3.1838rem;
   @media (min-width: 576px) {
-    padding-top: 3.5526rem;
+    padding-top: 3.5588rem;
   }
 }
 

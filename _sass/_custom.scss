@@ -1,11 +1,26 @@
-/* ---- Global font: Source Serif 4, a free web font loaded in _includes/head.html, so every device shows
-   the same face. The theme (MDB) sets Roboto on body and on some components, so they are listed here too. ---- */
+/* ---- Global font: Source Serif 4, served from assets/fonts and preloaded in _includes/head.html, so every device
+   shows the same face. "optional" means the browser never swaps the face after the text is on screen.
+   The theme (MDB) sets Roboto on body and on some components, so they are listed here too. ---- */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: optional;
+  src: url("/assets/fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: optional;
+  src: url("/assets/fonts/source-serif-4-latin-opsz-italic.woff2") format("woff2");
+}
 body, h1, h2, h3, h4, h5, h6, .navbar, .btn, .badge, abbr, button, input, select, textarea {
   font-family: "Source Serif 4", Georgia, serif;
 }
-/* ---- Global: darker text, larger base size (all rem sizes scale with it) ---- */
+/* ---- Global: black text, 17px base size (all rem sizes scale with it) ---- */
 html {
-  font-size: 118.75%;
+  font-size: 106.25%;
   /* Always reserve the scrollbar's width, so short pages (Home) and long pages (Research)
      put the content in the same place and nothing shifts sideways when switching pages. */
   scrollbar-gutter: stable;
@@ -84,7 +99,7 @@ body.sticky-bottom-footer > footer {
 }
 .home-avatar-link {
   display: block;
-  flex: 0 0 11.15rem; /* about 212px */
+  flex: 0 0 212px;
   margin-top: 0.45rem;
 }
 .home-avatar {

@@ -184,6 +184,7 @@ body.sticky-bottom-footer > footer {
 }
 .publications ol.bibliography li .title {
   font-weight: 600;
+  text-wrap: pretty; /* avoids a single word alone on the last line */
 }
 .publications ol.bibliography li .author,
 .publications ol.bibliography li .author strong {
